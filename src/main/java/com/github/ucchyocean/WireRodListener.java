@@ -123,11 +123,12 @@ public class WireRodListener implements Listener {
             Vector vector = hook.getLocation().subtract(baseLoc).toVector().normalize();
 
             // 針との距離で、飛び出す力を算出する
-            double bonus = (hookLoc.distance(baseLoc) / 30.0 * config.getDistanceBonusRatio()) + 1.0;
-            double power = level * bonus / 2;
-            if (power > 10.0) {
-                power = 10.0;
+            // 飛び出す力を算出する（例：bonusを10.0として計算）
+            double power = level * 10.0 / 2;
+            if (power > 100.0) {
+                power = 1000.0;
             }
+
 
             // 飛翔
             player.setVelocity(vector.multiply(power));
